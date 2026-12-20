@@ -1,0 +1,13 @@
+@use 'variables' as *;
+
+@mixin card-surface {
+  background: #fff;
+  border-radius: $radius;
+  box-shadow: 0 1px 3px rgba(30, 27, 75, 0.12);
+}
+
+@mixin respond-to($bp) {
+  @media (min-width: map-get((sm: 576px, md: 768px, lg: 992px), $bp)) {
+    @content;
+  }
+}

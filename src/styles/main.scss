@@ -1,0 +1,91 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Bootstrap, themed through its Sass variables instead of overriding compiled CSS.
+@use 'bootstrap/scss/bootstrap' with (
+  $primary: $brand,
+  $body-bg: #f4f3fb,
+  $font-family-sans-serif: (system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif),
+  $border-radius: $radius
+);
+
+@use 'mixins' as *;
+
+.app-header {
+  background: $navy;
+  color: #fff;
+
+  .progress {
+    width: 9rem;
+    height: 1.1rem;
+    display: inline-flex;
+    vertical-align: middle;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .stats {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.board-column {
+  background: rgba($brand, 0.06);
+  border-radius: $radius;
+  padding: 1rem;
+  min-height: 8rem;
+
+  &__title {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $navy;
+  }
+
+  &--done .board-column__title {
+    color: map.get($priority-colors, low);
+  }
+}
+
+.task-card {
+  @include card-surface;
+  padding: 0.75rem;
+  border-left: 4px solid transparent;
+
+  @each $name, $color in $priority-colors {
+    &--#{$name} {
+      border-left-color: $color;
+    }
+  }
+
+  &__title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+.priority {
+  text-transform: capitalize;
+
+  @each $name, $color in $priority-colors {
+    &--#{$name} {
+      background: $color;
+    }
+  }
+}
+
+@include respond-to(md) {
+  .board-column {
+    min-height: 20rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .task-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.18);
+    }
+  }
+}
